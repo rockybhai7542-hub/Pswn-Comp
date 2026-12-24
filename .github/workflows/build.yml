@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+          - name: macOS
+            os: macos-latest
+            args: -DCMAKE_OSX_ARCHITECTURES=arm64;x86_64
+          - name: Linux
+            os: ubuntu-latest
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev \
+            libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev libxrender-dev xvfb
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release "${{ matrix.args }}"
+        shell: bash
+        if: matrix.args
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+        if: ${{ !matrix.args }}
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: DSP tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Plugin load test
+        shell: bash
+        run: |
+          run=""
+          if [ "$RUNNER_OS" = "Linux" ]; then run="xvfb-run -a"; fi
+          $run ./build/host_test_artefacts/Release/host_test "build/PswnComp_artefacts/Release/VST3/Pswn Comp.vst3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PswnComp-${{ matrix.name }}
+          path: |
+            build/PswnComp_artefacts/Release/VST3
+            build/PswnComp_artefacts/Release/AU
