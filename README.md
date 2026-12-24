@@ -1,6 +1,6 @@
 # Pswn Comp
 
-A VST3 compressor (plus AU on macOS) with a live level and gain-reduction display.
+A VST3 compressor for Windows and Linux with a live level and gain-reduction display.
 Its workflow is inspired by modern visual compressors such as FabFilter Pro-C 2.
 It is an independent project with its own code and design, not affiliated with FabFilter.
 
@@ -29,11 +29,7 @@ Copy `Pswn Comp.vst3` to:
 | System  | Folder |
 |---------|--------|
 | Windows | `C:\Program Files\Common Files\VST3` |
-| macOS   | `~/Library/Audio/Plug-Ins/VST3` |
 | Linux   | `~/.vst3` |
-
-macOS builds are not notarised. If the DAW refuses to load one, run
-`xattr -cr "~/Library/Audio/Plug-Ins/VST3/Pswn Comp.vst3"` with `~` written out as your home folder.
 
 **From source** (CMake 3.22+ and a C++17 compiler; JUCE is downloaded automatically):
 

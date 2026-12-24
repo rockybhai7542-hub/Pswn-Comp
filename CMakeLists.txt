@@ -3,7 +3,6 @@ project(PswnComp VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "")
 
 option(PSWN_BUILD_TESTS "Build DSP and plugin tests" ON)
 set(JUCE_PATH "" CACHE PATH "Use a local JUCE checkout instead of downloading it")
@@ -17,17 +16,12 @@ else()
   FetchContent_MakeAvailable(JUCE)
 endif()
 
-set(PSWN_FORMATS VST3)
-if(APPLE)
-  list(APPEND PSWN_FORMATS AU)
-endif()
-
 juce_add_plugin(PswnComp
   PRODUCT_NAME "Pswn Comp"
   COMPANY_NAME "Pswn"
   PLUGIN_MANUFACTURER_CODE Pswn
   PLUGIN_CODE Pcmp
-  FORMATS ${PSWN_FORMATS}
+  FORMATS VST3
   VST3_CATEGORIES Fx Dynamics
   IS_SYNTH FALSE
   NEEDS_MIDI_INPUT FALSE
@@ -37,7 +31,7 @@ set(PSWN_DEFS
   JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0
   JUCE_DISPLAY_SPLASH_SCREEN=0)
 # Optional X11 extensions that are not needed by this plugin.
-if(UNIX AND NOT APPLE)
+if(UNIX)
   list(APPEND PSWN_DEFS JUCE_USE_XRANDR=0 JUCE_USE_XINERAMA=0 JUCE_USE_XCURSOR=0)
 endif()
 
