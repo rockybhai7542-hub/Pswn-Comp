@@ -5,9 +5,9 @@ namespace
     constexpr int baseWidth = 980, baseHeight = 600;
     constexpr float floorDb = -60.0f;
 
-    const juce::Colour background (0xff000000), panel (0xff0c0a08), outline (0xff33241a),
-                       text (0xfffff3e8), dim (0xffa8917e), accent (0xffff8a00), reductionColour (0xffff3b1f),
-                       amber (0xffffd9a0), violet (0xffc24e00);
+    const juce::Colour background (0xff000000), panel (0xff0c0c0c), outline (0xff2c2c2c),
+                       text (0xfff2f2f2), dim (0xff9a9a9a), accent (0xffcfcfcf), reductionColour (0xffffffff),
+                       amber (0xff8c8c8c), violet (0xff6e6e6e);
 
     // Wide translucent strokes under a thin bright one read as neon light.
     void glow (juce::Graphics& g, const juce::Path& p, juce::Colour c, float width)
@@ -94,7 +94,7 @@ void PswnLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int w, 
     glow (g, value, accent, 2.2f);
 
     const auto core = juce::Rectangle<float> ((radius - 11.0f) * 2.0f, (radius - 11.0f) * 2.0f).withCentre (centre);
-    g.setGradientFill ({ juce::Colour (0xff241a12), centre.x, core.getY(), background, centre.x, core.getBottom(), false });
+    g.setGradientFill ({ juce::Colour (0xff1c1c1c), centre.x, core.getY(), background, centre.x, core.getBottom(), false });
     g.fillEllipse (core);
     g.setColour (violet.withAlpha (0.7f));
     g.drawEllipse (core, 1.0f);
@@ -374,7 +374,7 @@ void PswnCompEditor::paint (juce::Graphics& g)
 {
     g.fillAll (background);
     g.addTransform (content.getTransform());
-    g.setGradientFill ({ juce::Colour (0xff1a0e04), baseWidth * 0.5f, 0.0f, background, baseWidth * 0.5f, 260.0f, false });
+    g.setGradientFill ({ juce::Colour (0xff141414), baseWidth * 0.5f, 0.0f, background, baseWidth * 0.5f, 260.0f, false });
     g.fillRect (0, 0, baseWidth, baseHeight);
 
     g.setColour (outline.withAlpha (0.35f));
