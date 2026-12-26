@@ -47,7 +47,7 @@ public:
     void paint (juce::Graphics&) override;
 
 private:
-    float in = -100.0f, out = -100.0f, reduction = 0.0f, maxReduction = 0.0f;
+    float in = -100.0f, out = -100.0f, reduction = 0.0f, maxReduction = 0.0f, needle = 0.0f;
     int holdFrames = 0;
 };
 
@@ -74,6 +74,9 @@ public:
 
 private:
     void timerCallback() override { refresh(); }
+    void drawFaceplate();
+
+    juce::Image faceplate;
 
     PswnCompProcessor& processor;
     PswnLookAndFeel look;
